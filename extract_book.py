@@ -1,4 +1,5 @@
 import ebooklib
+from pathlib import Path
 from ebooklib import epub 
 from bs4 import BeautifulSoup
 
@@ -6,7 +7,11 @@ from bs4 import BeautifulSoup
 # author = book.get_metadata("DC", "creator")
 
 def parse(title: str): 
-    book = epub.read_epub("books/" + title + ".epub")
+    path = Path("books") / f"{title}.epub"
+    if not path.is_file: 
+        raise FileNotFoundError(f"No EPUB at {path}")
+    
+    book = epub.read_epub(str(path))
     chapters = [] 
     for item in book.get_items_of_type(ebooklib.ITEM_DOCUMENT): #only processes HTML content files (no photos, css, metadata)
         soup = BeautifulSoup(item.get_body_content(), "html.parser") #get body content grabs only raw HTML bytes inside body tags
@@ -14,12 +19,12 @@ def parse(title: str):
 
         if paragraphs: 
             chapters.append({
-                "file_name": item.get_name, 
+                "file_name": item.get_name(), 
                 "text": "\n\n".join(paragraphs)
             })
     return chapters
 
-def slice(passage: str, title: str):
+def get_context(passage: str, title: str):
     chapters = parse(title) 
     chapter_idx = -1
     for i in range(len(chapters)): 
@@ -28,11 +33,12 @@ def slice(passage: str, title: str):
             chapter_idx = i
             break 
     if chapter_idx == -1: 
-        return "Passage Not Found"
+        raise ValueError("Passage not found")
     prior_text = "\n".join(ch["text"] for ch in chapters[:chapter_idx]) 
     prior_text += chapters[chapter_idx]["text"][:position]
     return prior_text 
 
 if __name__ == "__main__": 
-    context = slice("January, Shōwa Year 29", "TaiwanTravelogue") #test
+    #testing
+    context = get_context("January, Shōwa Year 29", "Taiwan Travelogue") #test
     print(context)
