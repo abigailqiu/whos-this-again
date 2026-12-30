@@ -20,7 +20,7 @@ I read in Apple Books, so that's what this is built around.
 | | Mac | iPhone/iPad |
 |---|---|---|
 | **Link** | [Add the Mac shortcut](https://www.icloud.com/shortcuts/a4f991e0ac434a83ae7b482db6f4236b) | [Add the mobile shortcut](https://www.icloud.com/shortcuts/ba5f2c4e3523459dbe4ba7178dce0737) |
-| **What it looks like** | <img src="images/mac-shortcut.png" alt="The shortcut on Mac" width="400"> | <img src="images/mobile-shortcut.png" alt="The shortcut on iPhone" width="220"> |
+| **What it looks like** | <img src="images/mac-shortcut.png" alt="The shortcut on Mac" width="400"> | <img src="images/mobile-shortcut.PNG" alt="The shortcut on iPhone" width="220"> |
 
 After you add it:
 1. Open the shortcut and change the URL to wherever your API is running (see [Run it yourself](#run-it-yourself)). On your phone, `localhost` won't work because that means the phone itself, so use your deployed URL.
