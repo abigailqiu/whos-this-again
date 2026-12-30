@@ -23,8 +23,14 @@ I read in Apple Books, so that's what this is built around.
 | **What it looks like** | <img src="images/mac-shortcut.png" alt="The shortcut on Mac" width="400"> | <img src="images/mobile-shortcut.PNG" alt="The shortcut on iPhone" width="220"> |
 
 After you add it:
-1. Open the shortcut and change the URL to wherever your API is running (see [Run it yourself](#run-it-yourself)). On your phone, `localhost` won't work because that means the phone itself, so use your deployed URL.
-2. On iPhone/iPad, add it to Control Center: open Control Center, tap **+**, then **Add a Control**, and pick the Shortcuts one.
+
+1. The shortcut comes with a placeholder address, `http://0.0.0.0:8000`, so it won't work until you swap in your own. Open it and find the two **Get contents of** steps. Change the address in both, but keep the endings:
+   - the first one gets your list of books and ends in `/books_list`
+   - the second one asks your question and ends in `/ask`
+2. Which address to use:
+   - **Just on your Mac:** `http://localhost:8000`, with the API running (see [Run it yourself](#run-it-yourself))
+   - **On iPhone/iPad, or anywhere:** your Render URL, like `https://your-app.onrender.com` (see [Put it on Render](#put-it-on-render)). `localhost` won't work here because that means the phone itself.
+3. On iPhone/iPad, add it to Control Center: open Control Center, tap **+**, then **Add a Control**, and pick the Shortcuts one.
 
 ## How it works
 
@@ -64,6 +70,28 @@ uvicorn main:app --reload
 ```
 
 Then go to `http://localhost:8000/docs` to try it out. Heads up that the book text up to your highlight gets sent to Google's Gemini API.
+
+## Put it on Render
+
+Running it on your Mac only works while your Mac is on. I put mine on [Render](https://render.com) so I can use it from my phone and iPad.
+
+1. **Make a private copy of this repo with your books in it.** Render gets its files from GitHub, so your EPUBs have to be in the repo it uses. Keep that repo private since the books are copyrighted, and delete the `books/` line from its `.gitignore` so they actually get committed. Leave `.env` ignored.
+2. In Render, make a new **Web Service** and connect your private repo.
+3. Fill in the settings:
+
+   | Setting | Value |
+   |---|---|
+   | Build Command | `pip install -r requirements.txt` |
+   | Start Command | `uvicorn main:app --host 0.0.0.0 --port $PORT` |
+   | Environment Variable | `GEMINI_API_KEY` = your key |
+
+4. Once it's deployed, open `https://your-app.onrender.com/books_list`. If you see your book titles, it's working, and that's the address to put in the shortcut.
+
+A couple things to know:
+
+- On the free plan, Render goes to sleep after 15 minutes of not being used, so the first question after a break is slow.
+- There's no login on the API, so keep your Render URL to yourself. Anyone who has it can use up your Gemini requests.
+- To add a new book, commit it to your private repo and Render will redeploy.
 
 ## The API
 
