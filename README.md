@@ -6,7 +6,7 @@ The idea of this shortcut is that when you're reading a book, you can share some
 
 This project was inspired by my personal reading habits. I like to take large chunks of breaks between my reading sessions, so oftentimes I am picking up in the middle of the book after a few weeks or months. I know things that have happened, but I can't seem to remember some smaller details that I just want to look for. I don't want to flip all the way through and try to find where it is.
 
-<!-- DEMO: edit this file on github.com and drag the video in here, then delete this comment -->
+https://github.com/user-attachments/assets/899b4366-28cc-45b0-8d41-183fe5dca315
 
 ## How to use it
 
@@ -19,11 +19,10 @@ I read in Apple Books, so that's what this is built around.
 
 | | Mac | iPhone/iPad |
 |---|---|---|
-| **Link** | [Add the Mac shortcut](PASTE_MAC_ICLOUD_LINK) | [Add the mobile shortcut](PASTE_MOBILE_ICLOUD_LINK) |
+| **Link** | [Add the Mac shortcut](https://www.icloud.com/shortcuts/a4f991e0ac434a83ae7b482db6f4236b) | [Add the mobile shortcut](https://www.icloud.com/shortcuts/ba5f2c4e3523459dbe4ba7178dce0737) |
 | **What it looks like** | <img src="images/mac-shortcut.png" alt="The shortcut on Mac" width="400"> | <img src="images/mobile-shortcut.png" alt="The shortcut on iPhone" width="220"> |
 
 After you add it:
-
 1. Open the shortcut and change the URL to wherever your API is running (see [Run it yourself](#run-it-yourself)). On your phone, `localhost` won't work because that means the phone itself, so use your deployed URL.
 2. On iPhone/iPad, add it to Control Center: open Control Center, tap **+**, then **Add a Control**, and pick the Shortcuts one.
 
