@@ -4,4 +4,3 @@ ebooklib
 beautifulsoup4
 python-dotenv
 google-genai
-pathlib

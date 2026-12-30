@@ -8,7 +8,7 @@ from bs4 import BeautifulSoup
 
 def parse(title: str): 
     path = Path("books") / f"{title}.epub"
-    if not path.is_file: 
+    if not path.is_file(): 
         raise FileNotFoundError(f"No EPUB at {path}")
     
     book = epub.read_epub(str(path))
